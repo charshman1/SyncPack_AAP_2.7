@@ -1,0 +1,108 @@
+{
+  "name": "sample_aap_config",
+  "friendly_name": "Sample AAP 2.7 Configuration",
+  "description": "Sample configuration for Ansible Automation Platform 2.7+ with OAuth2",
+  "version": "2.0.0",
+  "configuration_data": [
+    {
+      "name": "gateway_url",
+      "value": "https://<AAP_GATEWAY_URL>",
+      "encrypted": false
+    },
+    {
+      "name": "oauth_token",
+      "value": "<OAUTH_TOKEN>",
+      "encrypted": true
+    },
+    {
+      "name": "aap_username",
+      "value": "<AAP_USERNAME>",
+      "encrypted": false
+    },
+    {
+      "name": "aap_password",
+      "value": "<AAP_PASSWORD>",
+      "encrypted": true
+    },
+    {
+      "name": "use_gateway",
+      "value": "enabled",
+      "encrypted": false
+    },
+    {
+      "name": "api_version",
+      "value": "v2",
+      "encrypted": false
+    },
+    {
+      "name": "verify_ssl",
+      "value": "true",
+      "encrypted": false
+    },
+    {
+      "name": "token_refresh_enabled",
+      "value": "true",
+      "encrypted": false
+    },
+    {
+      "name": "template_id",
+      "value": "None",
+      "encrypted": false
+    },
+    {
+      "name": "inventory_id",
+      "value": "None",
+      "encrypted": false
+    },
+    {
+      "name": "credential_id",
+      "value": "None",
+      "encrypted": false
+    },
+    {
+      "name": "org_id",
+      "value": "1",
+      "encrypted": false
+    },
+    {
+      "name": "max_retries",
+      "value": "3",
+      "encrypted": false
+    },
+    {
+      "name": "retry_delay",
+      "value": "5",
+      "encrypted": false
+    },
+    {
+      "name": "ssh_host",
+      "value": "<SSH_HOST>",
+      "encrypted": false
+    },
+    {
+      "name": "ssh_username",
+      "value": "<SSH_USERNAME>",
+      "encrypted": false
+    },
+    {
+      "name": "ssh_password",
+      "value": "<SSH_PASSWORD>",
+      "encrypted": true
+    },
+    {
+      "name": "ssh_pem",
+      "value": "<SSH_PEM_KEY>",
+      "encrypted": false
+    },
+    {
+      "name": "ssh_pem_status",
+      "value": "disabled",
+      "encrypted": false
+    },
+    {
+      "name": "playbook",
+      "value": "/path/to/playbook.yml",
+      "encrypted": false
+    }
+  ]
+}

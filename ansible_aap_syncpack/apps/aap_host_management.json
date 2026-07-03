@@ -1,0 +1,133 @@
+{
+  "name": "aap_host_management",
+  "description": "Manage hosts in Ansible Automation Controller inventory (AAP 2.7+)",
+  "author": "ScienceLogic, Inc.",
+  "friendly_name": "AAP Host Management",
+  "version": "2.0.0",
+  "app_variables": [
+    {
+      "name": "sl1_hostname",
+      "value": "${config.sl1_host}",
+      "description": "The SL1 hostname to participate in the sync",
+      "sample_value": "",
+      "required": true
+    },
+    {
+      "name": "sl1_user",
+      "value": "${config.sl1_user}",
+      "description": "The username for authenticating to SL1",
+      "sample_value": "em7admin",
+      "required": true
+    },
+    {
+      "name": "sl1_password",
+      "value": "${config.sl1_password}",
+      "description": "The password for authenticating SL1 user",
+      "sample_value": "em7admin",
+      "required": true
+    },
+    {
+      "name": "gateway_url",
+      "value": "${config.gateway_url}",
+      "description": "AAP Platform Gateway URL for all operations",
+      "sample_value": "https://gateway.aap.example.com",
+      "required": true
+    },
+    {
+      "name": "aap_username",
+      "value": "${config.aap_username}",
+      "description": "The username for authenticating to AAP",
+      "sample_value": "admin",
+      "required": false
+    },
+    {
+      "name": "aap_password",
+      "value": "${config.aap_password}",
+      "description": "The password for authenticating AAP user",
+      "sample_value": "password",
+      "required": false
+    },
+    {
+      "name": "oauth_token",
+      "value": "${config.oauth_token}",
+      "description": "OAuth2 Bearer token for AAP authentication",
+      "sample_value": "",
+      "required": false
+    },
+    {
+      "name": "inventory_id",
+      "value": "${config.inventory_id}",
+      "description": "Ansible inventory ID",
+      "sample_value": "1",
+      "required": true
+    },
+    {
+      "name": "host_name",
+      "value": "${config.host_name}",
+      "description": "Hostname to create in inventory",
+      "sample_value": "server01.example.com",
+      "required": true
+    },
+    {
+      "name": "host_description",
+      "value": "${config.host_description}",
+      "description": "Optional description for the host",
+      "sample_value": "Production web server",
+      "required": false
+    },
+    {
+      "name": "host_variables",
+      "value": "${config.host_variables}",
+      "description": "JSON string of host variables",
+      "sample_value": "{}",
+      "required": false
+    },
+    {
+      "name": "use_gateway",
+      "value": "${config.use_gateway}",
+      "description": "Route API calls through Platform Gateway",
+      "sample_value": "enabled",
+      "required": false
+    },
+    {
+      "name": "verify_ssl",
+      "value": "${config.verify_ssl}",
+      "description": "Verify SSL certificates for HTTPS connections",
+      "sample_value": "true",
+      "required": false
+    },
+    {
+      "name": "api_version",
+      "value": "${config.api_version}",
+      "description": "Controller API version",
+      "sample_value": "v2",
+      "required": false
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create Host in AAP Inventory",
+      "file": "CreateHost",
+      "syncpack": "ansible_aap_syncpack",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "prefix_url": "https://${appvar.sl1_hostname}",
+      "username": "${appvar.sl1_user}",
+      "password": "${appvar.sl1_password}",
+      "gateway_url": "${appvar.gateway_url}",
+      "oauth_token": "${appvar.oauth_token}",
+      "aap_username": "${appvar.aap_username}",
+      "aap_password": "${appvar.aap_password}",
+      "inventory_id": "${appvar.inventory_id}",
+      "host_name": "${appvar.host_name}",
+      "host_description": "${appvar.host_description}",
+      "host_variables": "${appvar.host_variables}",
+      "use_gateway": "${appvar.use_gateway}",
+      "verify_ssl": "${appvar.verify_ssl}",
+      "api_version": "${appvar.api_version}"
+    }
+  ]
+}

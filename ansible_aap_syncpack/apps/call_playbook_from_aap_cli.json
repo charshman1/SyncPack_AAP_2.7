@@ -1,0 +1,114 @@
+{
+  "name": "call_playbook_from_aap_cli",
+  "description": "Call Playbook from Ansible Command Line (AAP 2.7)",
+  "author": "ScienceLogic, Inc.",
+  "friendly_name": "Call Playbook From AAP CLI",
+  "version": "2.0.0",
+  "app_variables": [
+    {
+      "name": "sl1_hostname",
+      "value": "${config.sl1_host}",
+      "description": "The SL1 hostname to participate in the sync",
+      "sample_value": "",
+      "required": true
+    },
+    {
+      "name": "sl1_user",
+      "value": "${config.sl1_user}",
+      "description": "The username for authenticating to SL1",
+      "sample_value": "em7admin",
+      "required": true
+    },
+    {
+      "name": "sl1_password",
+      "value": "${config.sl1_password}",
+      "description": "The password for authenticating SL1 user",
+      "sample_value": "em7admin",
+      "required": true
+    },
+    {
+      "name": "gateway_url",
+      "value": "${config.gateway_url}",
+      "description": "AAP Platform Gateway URL",
+      "sample_value": "https://gateway.aap.example.com",
+      "required": false
+    },
+    {
+      "name": "playbook",
+      "value": "${config.playbook}",
+      "description": "Ansible playbook name",
+      "sample_value": "site.yml",
+      "required": true
+    },
+    {
+      "name": "add_template",
+      "value": "${config.add_template}",
+      "description": "Custom Jinja2 template for passing extra variables",
+      "required": true
+    },
+    {
+      "name": "ssh_host",
+      "value": "${config.ssh_host}",
+      "description": "SSH host",
+      "sample_value": "ansible.example.com",
+      "required": true
+    },
+    {
+      "name": "ssh_pem",
+      "value": "${config.ssh_pem}",
+      "description": "SSH PEM key value",
+      "sample_value": "",
+      "required": false
+    },
+    {
+      "name": "ssh_password",
+      "value": "${config.ssh_password}",
+      "description": "SSH password",
+      "sample_value": "",
+      "required": false
+    },
+    {
+      "name": "ssh_username",
+      "value": "${config.ssh_username}",
+      "description": "SSH username",
+      "sample_value": "ansible",
+      "required": true
+    },
+    {
+      "name": "host_name_status",
+      "value": "${config.host_name_status}",
+      "description": "Toggle for allowing the host name from the input",
+      "sample_value": "disabled"
+    },
+    {
+      "name": "ssh_pem_status",
+      "value": "${config.ssh_pem_status}",
+      "description": "Toggle for allowing the SSH PEM key from the input",
+      "sample_value": "disabled"
+    }
+  ],
+  "steps": [
+    {
+      "name": "Get Event Details From SL1 And Execute Playbook",
+      "file": "ExecutePlaybookFromCLI",
+      "syncpack": "ansible_aap_syncpack",
+      "method": "GET",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "prefix_url": "https://${appvar.sl1_hostname}",
+      "username": "${appvar.sl1_user}",
+      "password": "${appvar.sl1_password}",
+      "ssh_password": "${appvar.ssh_password}",
+      "ssh_username": "${appvar.ssh_username}",
+      "ssh_host": "${appvar.ssh_host}",
+      "ssh_pem": "${appvar.ssh_pem}",
+      "event_details": "${appvar.event_details}",
+      "playbook": "${appvar.playbook}",
+      "host_name_status": "${appvar.host_name_status}",
+      "ssh_pem_status": "${appvar.ssh_pem_status}",
+      "add_template": "${appvar.add_template}"
+    }
+  ]
+}

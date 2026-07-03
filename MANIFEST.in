@@ -1,0 +1,8 @@
+include README.md
+include LICENSE
+include setup.py
+recursive-include ansible_aap_syncpack *.py *.json
+recursive-include docs *.md *.rst
+recursive-include tests *.py
+global-exclude __pycache__
+global-exclude *.py[co]
